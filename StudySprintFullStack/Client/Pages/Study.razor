@@ -1,0 +1,56 @@
+@page "/study"
+@inject HttpClient Http
+
+<h3>Study Tasks</h3>
+
+<input @bind="newTask" placeholder="Enter task" />
+<button @onclick="AddTask">Add</button>
+
+<ul>
+    @foreach (var task in tasks)
+    {
+        <li>
+            <input type="checkbox" checked="@task.Done" @onchange="() => Toggle(task)" />
+            @task.Text
+            <button @onclick="() => RemoveTask(task)">Delete</button>
+        </li>
+    }
+</ul>
+
+@code {
+    List<TaskItemDto> tasks = new();
+    string newTask = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        tasks = await Http.GetFromJsonAsync<List<TaskItemDto>>("/api/tasks") ?? new();
+    }
+
+    async Task AddTask()
+    {
+        if (string.IsNullOrWhiteSpace(newTask)) return;
+        await Http.PostAsJsonAsync("/api/tasks", new TaskItemDto { Text = newTask.Trim(), Done = false });
+        newTask = string.Empty;
+        tasks = await Http.GetFromJsonAsync<List<TaskItemDto>>("/api/tasks") ?? new();
+    }
+
+    async Task Toggle(TaskItemDto t)
+    {
+        t.Done = !t.Done;
+        await Http.PutAsJsonAsync($"/api/tasks/{t.Id}", t);
+    }
+
+    async Task RemoveTask(TaskItemDto t)
+    {
+        await Http.DeleteAsync($"/api/tasks/{t.Id}");
+        tasks.Remove(t);
+    }
+    public class TaskItemDto
+{
+    public int Id { get; set; }
+    public string Text { get; set; } = string.Empty;
+    public bool Done { get; set; }
+}
+
+}
+

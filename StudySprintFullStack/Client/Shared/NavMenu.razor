@@ -1,0 +1,42 @@
+﻿@* Tailwind navbar *@
+<nav class="bg-white border-b border-gray-200">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="flex h-14 items-center justify-between">
+      <a href="/" class="text-lg font-semibold text-indigo-700">StudySprint</a>
+
+      <!-- Mobile toggle -->
+      <button class="md:hidden p-2 rounded hover:bg-gray-100" @onclick="Toggle">
+        <span class="sr-only">Toggle menu</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-5">
+        <NavLink href="/" class="text-gray-700 hover:text-indigo-600" Match="NavLinkMatch.All" ActiveClass="text-indigo-700 font-semibold">Home</NavLink>
+        <NavLink href="/quiz" class="text-gray-700 hover:text-indigo-600" ActiveClass="text-indigo-700 font-semibold">Quiz</NavLink>
+        <NavLink href="/insert" class="text-gray-700 hover:text-indigo-600" ActiveClass="text-indigo-700 font-semibold">Add Card</NavLink>
+        <NavLink href="/about" class="text-gray-700 hover:text-indigo-600" ActiveClass="text-indigo-700 font-semibold">About</NavLink>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="@MobileMenuClass md:hidden border-t border-gray-200">
+    <div class="px-4 py-3 flex flex-col gap-3">
+      <NavLink href="/" class="text-gray-700 hover:text-indigo-600" Match="NavLinkMatch.All" ActiveClass="text-indigo-700 font-semibold">Home</NavLink>
+      <NavLink href="/quiz" class="text-gray-700 hover:text-indigo-600" ActiveClass="text-indigo-700 font-semibold">Quiz</NavLink>
+      <NavLink href="/insert" class="text-gray-700 hover:text-indigo-600" ActiveClass="text-indigo-700 font-semibold">Add Card</NavLink>
+      <NavLink href="/about" class="text-gray-700 hover:text-indigo-600" ActiveClass="text-indigo-700 font-semibold">About</NavLink>
+    </div>
+  </div>
+</nav>
+
+@code {
+  bool open;
+  void Toggle() => open = !open;
+  string MobileMenuClass => open ? "block" : "hidden";
+}

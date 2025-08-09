@@ -1,0 +1,108 @@
+@page "/quiz"
+@inject HttpClient Http
+
+@if (cards.Count == 0)
+{
+    <p>No cards yet. Add some above.</p>
+}
+else
+{
+<div class="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 mb-6 text-center" style="max-width: 600px;">
+    <h5 class="text-xl font-semibold mb-4">Practice</h5>
+    <p class="text-lg mb-4">
+        <span class="font-semibold text-gray-700">Q:</span> @cards[idx].Q
+    </p>
+
+    @if (showAnswer)
+    {
+        <p class="text-lg mb-4">
+            <span class="font-semibold text-gray-700">A:</span> @cards[idx].A
+        </p>
+        <div class="flex justify-center gap-3">
+            <button class="px-4 py-2 rounded bg-green-600 hover:bg-green-700 text-white"
+                    @onclick="() => Grade(true)">I knew it</button>
+            <button class="px-4 py-2 rounded bg-yellow-500 hover:bg-yellow-600 text-white"
+                    @onclick="() => Grade(false)">I missed</button>
+            <button class="px-4 py-2 rounded bg-gray-200 hover:bg-gray-300 text-gray-800"
+                    @onclick="NextCard">Skip</button>
+        </div>
+    }
+    else
+    {
+        <button class="px-6 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white"
+                @onclick="() => showAnswer = true">Show Answer</button>
+    }
+</div>
+
+
+
+}
+
+@code {
+    List<CardDto> cards = new();
+    int idx = 0;
+    bool showAnswer = false;
+    string newQ = "", newA = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    async Task Load()
+    {
+        cards = await Http.GetFromJsonAsync<List<CardDto>>("/api/cards") ?? new();
+        if (cards.Count == 0) return;
+
+        // simple ordering: show due cards first (DueDays <= 0), then others
+        cards = cards
+            .OrderBy(c => c.DueDays <= 0 ? 0 : 1)
+            .ThenBy(c => c.DueDays)
+            .ToList();
+
+        idx = 0;
+        showAnswer = false;
+        StateHasChanged();
+    }
+
+    async Task AddCard()
+    {
+        if (string.IsNullOrWhiteSpace(newQ) || string.IsNullOrWhiteSpace(newA)) return;
+        await Http.PostAsJsonAsync("/api/cards", new CardDto { Q = newQ.Trim(), A = newA.Trim(), DueDays = 0 });
+        newQ = newA = "";
+        await Load();
+    }
+
+    async Task Grade(bool correct)
+    {
+        if (cards.Count == 0) return;
+        var c = cards[idx];
+        c.DueDays = correct ? Math.Min(c.DueDays + 1, 30) : 0; // tiny SRS: +1 day if correct, reset to 0 if wrong
+        await Http.PutAsJsonAsync($"/api/cards/{c.Id}", c);
+        showAnswer = false;
+        NextCard();
+    }
+
+    void NextCard()
+    {
+        if (cards.Count == 0) return;
+        idx = (idx + 1) % cards.Count;
+        showAnswer = false;
+        StateHasChanged();
+    }
+
+    async Task Delete(CardDto c)
+    {
+        await Http.DeleteAsync($"/api/cards/{c.Id}");
+        await Load();
+    }
+
+    public class CardDto
+{
+    public int Id { get; set; }
+    public string Q { get; set; } = "";
+    public string A { get; set; } = "";
+    public int DueDays { get; set; }
+}
+
+}

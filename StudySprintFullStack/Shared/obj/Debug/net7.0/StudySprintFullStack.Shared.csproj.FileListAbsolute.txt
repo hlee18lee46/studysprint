@@ -1,0 +1,11 @@
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\bin\Debug\net7.0\StudySprintFullStack.Shared.deps.json
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\bin\Debug\net7.0\StudySprintFullStack.Shared.dll
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\bin\Debug\net7.0\StudySprintFullStack.Shared.pdb
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\StudySprintFullStack.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\StudySprintFullStack.Shared.AssemblyInfoInputs.cache
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\StudySprintFullStack.Shared.AssemblyInfo.cs
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\StudySprintFullStack.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\StudySprintFullStack.Shared.dll
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\refint\StudySprintFullStack.Shared.dll
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\StudySprintFullStack.Shared.pdb
+C:\Users\Han Lee\Downloads\StudySprintFull\StudySprintFullStack\Shared\obj\Debug\net7.0\ref\StudySprintFullStack.Shared.dll

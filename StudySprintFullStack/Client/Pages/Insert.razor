@@ -1,0 +1,62 @@
+﻿@page "/insert"
+@inject HttpClient Http
+@inject NavigationManager Nav
+@using StudySprintFullStack.Shared
+
+<PageTitle>Add Card</PageTitle>
+
+<div class="card p-3 mb-3" style="max-width: 600px;">
+  <div class="mb-2">
+    <label class="form-label">Question</label>
+    <input class="form-control" @bind="model.Q" placeholder="e.g. What is acceleration?" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Answer</label>
+    <input class="form-control" @bind="model.A" placeholder="e.g. m/s^2" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">DueDays (optional)</label>
+    <input class="form-control" type="number" @bind="model.DueDays" />
+    <small class="text-muted">0 = due today</small>
+  </div>
+
+  <button class="btn btn-primary" @onclick="Save">Save</button>
+<button class="btn btn-outline-secondary ms-2" @onclick='() => Nav.NavigateTo("/quiz")'>
+  Back to Quiz
+</button>
+
+  @if (!string.IsNullOrEmpty(message))
+  {
+    <div class="alert alert-info mt-3">@message</div>
+  }
+</div>
+
+@code {
+  CardDto model = new() { DueDays = 0 };
+  string? message;
+
+  async Task Save()
+  {
+    if (string.IsNullOrWhiteSpace(model.Q) || string.IsNullOrWhiteSpace(model.A))
+    {
+      message = "Please fill in both Question and Answer.";
+      return;
+    }
+
+    var resp = await Http.PostAsJsonAsync("/api/cards", model);
+    if (resp.IsSuccessStatusCode)
+    {
+      // Option 1: bounce back to quiz
+      Nav.NavigateTo("/quiz");
+      // Option 2: stay here and clear form
+      // model = new() { DueDays = 0 };
+      // message = "Saved!";
+    }
+    else
+    {
+      message = $"Save failed: {(int)resp.StatusCode} {resp.ReasonPhrase}";
+    }
+  }
+}
